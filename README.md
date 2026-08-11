@@ -2,6 +2,8 @@
 
 [![Powered by MuAPI](https://img.shields.io/badge/Powered%20by-MuAPI-6366f1?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNHYtNGgtMnYtMmg0djZoLTJ6bTAtOFY2aDJ2MmgtMnoiLz48L3N2Zz4=)](https://muapi.ai?utm_source=github&utm_medium=badge&utm_campaign=ai-youtube-shorts-generator)
 
+[**English**](README.md) | [**中文**](README.zh-CN.md)
+
 
 **The open-source alternative to Opus Clip, Vidyo.ai, Klap, SubMagic, 2short.ai, and other AI clipping tools.** Drop in any long-form YouTube video and get back ranked, viral-ready 9:16 shorts — for free, with no per-clip credits, no watermarks, and full control over the highlight algorithm.
 
@@ -270,6 +272,7 @@ AI-Youtube-Shorts-Generator/
 ├── requirements.txt              core deps (api mode)
 ├── requirements-local.txt        optional deps for --mode local
 ├── .env.example
+├── youtube-shorts-generator/     agent skill (SKILL.md) for AI coding tools
 └── shorts_generator/
     ├── config.py                 env / settings (MuAPI + local LLM + Whisper)
     ├── muapi.py                  generic submit + poll wrapper
@@ -284,6 +287,13 @@ AI-Youtube-Shorts-Generator/
         ├── llm.py                OpenAI or Gemini client selector
         └── clipper.py            ffmpeg cut + OpenCV vertical crop
 ```
+
+## Agent Skill
+
+An [agent skill](youtube-shorts-generator/SKILL.md) ships with this repo so AI coding
+tools (Claude Code, OpenCode, etc.) can drive the pipeline for you. It covers both
+modes, all CLI flags, the output schema, tunable knobs, and failure handling. Ask
+your agent to "make shorts from this video" and it will use the skill end-to-end.
 
 ## Troubleshooting
 
